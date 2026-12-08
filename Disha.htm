@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Disha! 🎂</title>
+  <link rel="stylesheet" href="Disha.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    #intro-screen { position: fixed; inset: 0; background: #0d0614; z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 1s ease, visibility 1s ease; }
+    #intro-screen.hide { opacity: 0; visibility: hidden; }
+    .intro-title { font-family: 'Great Vibes', cursive; font-size: clamp(2.5rem, 6vw, 4rem); color: #ffb3d9; text-shadow: 0 0 30px #ff99cc; margin-bottom: 10px; text-align: center; }
+    .intro-subtitle { font-size: 1.1rem; color: #d1b3cc; margin-bottom: 40px; text-align: center; }
+    .enter-btn { padding: 15px 40px; font-size: 1.2rem; border-radius: 50px; background: linear-gradient(135deg, #ff99cc, #b57edc); color: #fff; border: none; font-weight: 600; cursor: pointer; box-shadow: 0 0 30px rgba(255, 153, 204, 0.6); transition: transform 0.3s, box-shadow 0.3s; animation: pulseBtn 2s infinite; }
+    .enter-btn:hover { transform: scale(1.1); box-shadow: 0 0 50px rgba(255, 153, 204, 0.9); }
+    @keyframes pulseBtn { 0% { box-shadow: 0 0 20px rgba(255, 153, 204, 0.5); } 50% { box-shadow: 0 0 50px rgba(255, 153, 204, 1); } 100% { box-shadow: 0 0 20px rgba(255, 153, 204, 0.5); } }
+    .voice-player-premium { margin-bottom: 25px; }
+  </style>
+</head>
+<body>
+
+  <div id="intro-screen">
+    <h1 class="intro-title">A Special Surprise<br>For You 🎁</h1>
+    <p class="intro-subtitle">(Make sure your volume is turned up 🔊)</p>
+    <button type="button" class="enter-btn" onclick="enterWebsite()">Enter the Magic ✨</button>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+  <div id="bg-particles"></div>
+
+  <nav class="navbar">
+    <div class="logo">💖 Disha's Birthday</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#surprise">Surprise</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#wishes">Wishes</a></li>
+      <li><a href="#letter">Letter</a></li>
+    </ul>
+    <div class="nav-music" onclick="toggleMusic()" id="musicBtn">🎵</div>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section id="home" class="section home-section">
+    <div class="moon"></div>
+    <div class="lantern-container" onclick="openLantern()">
+      <div class="lantern"><div class="lantern-light"></div></div>
+      <p class="lantern-text">Click the lantern 🏮</p>
+    </div>
+    <div class="home-content">
+      <p class="welcome">Welcome to your<br>Special Day! 🤍</p>
+      <h1 class="main-title">Happy Birthday,<br>Disha Ghosh!</h1>
+      <p class="sub-text">A little birthday magic,<br>just for you 🤍</p>
+      <a href="#surprise" class="glow-btn">Explore the Magic ✨</a>
+    </div>
+    <div class="lantern-popup" id="lanternPopup">
+      <div class="lantern-popup-content">
+        <h3>A wish for you... ✨</h3>
+        <p>May you always find light even in the darkest of times.</p>
+        <button class="glow-btn" onclick="closeLantern()">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="surprise" class="section surprise-section">
+    <div class="section-header">
+      <h2>🎁 Surprise</h2>
+      <p>A special gift for you...<br>Click to open! 🤍</p>
+    </div>
+    <div class="gift-container" id="giftContainer" onclick="openGift()">
+      <div class="gift-box-3d">
+        <div class="gift-lid-3d"></div>
+        <div class="gift-body-3d">
+          <div class="gift-ribbon-v-3d"></div>
+          <div class="gift-ribbon-h-3d"></div>
+          <div class="gift-bow-3d">🎀</div>
+        </div>
+      </div>
+      <button class="glow-btn mt-20">Open Gift 🎁</button>
+    </div>
+    <div class="popup-modal" id="giftPopup">
+      <div class="popup-content">
+        <span class="close-btn" onclick="closeGift()">&times;</span>
+        <h3>Surprise, Disha! 🤍</h3>
+        <p>You're truly special!<br>May all your dreams come true.</p>
+        <div class="cat-emoji">🐱💖</div>
+        <p class="popup-footer">Happy Birthday again! 🤍</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="gallery" class="section gallery-section">
+    <div class="section-header">
+      <h2>📸 Gallery</h2>
+      <p>A little collection of beautiful moments 🤍</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="polaroid tilt-card"><img src="photo1.jpeg" alt="Disha"></div>
+      <div class="polaroid tilt-card"><img src="photo2.jpeg" alt="Disha"></div>
+      <div class="polaroid tilt-card"><img src="photo3.jpeg" alt="Disha"></div>
+      <div class="polaroid tilt-card"><img src="photo4.jpeg" alt="Disha"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="wishes" class="section wishes-section">
+    <div class="section-header">
+      <h2>⭐ Wishes</h2>
+      <p>A few wishes for your special day 🤍</p>
+    </div>
+    <div class="wishes-grid">
+      <div class="wish-card tilt-card"><span>🎂</span><p>May your life be filled with happiness.</p></div>
+      <div class="wish-card tilt-card"><span>😊</span><p>Keep smiling always!</p></div>
+      <div class="wish-card tilt-card"><span>👑</span><p>Dream big, achieve more.</p></div>
+      <div class="wish-card tilt-card"><span>🍀</span><p>Stay healthy and blessed.</p></div>
+      <div class="wish-card tilt-card"><span>💖</span><p>You deserve all the good things!</p></div>
+    </div>
+    <div class="scratch-container">
+      <h3>Scratch to reveal a secret 🤫</h3>
+      <div class="scratch-wrapper">
+        <div class="scratch-card">
+          <div class="secret-text">Tomar vibe ta sotti alada. Khub sweet ekta manush mone hoyeche tomake! ✨</div>
+          <canvas class="scratch-canvas" width="300" height="120"></canvas>
+        </div>
+        <div class="scratch-card">
+          <div class="secret-text">Happy Birthday Disha! Ei bochor tomar shob icche puron hok. 🤍</div>
+          <canvas class="scratch-canvas" width="300" height="120"></canvas>
+        </div>
+        <div class="scratch-card">
+          <div class="secret-text">Bhalo laglo tomar sathe first time kotha bole. Eibhabei hese thako! 💖</div>
+          <canvas class="scratch-canvas" width="300" height="120"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="letter" class="section letter-section">
+    <div class="section-header">
+      <h2>✉️ Special Message</h2>
+    </div>
+    <div class="letter-paper">
+      <p class="letter-text">
+        <em>Dear Disha,</em><br><br>
+        Even though we haven't known each other for long, I wanted to make something special to wish you a very Happy Birthday!<br><br>
+        May your days be filled with joy, laughter, and all the happiness you deserve.<br><br>
+        Keep being the amazing person you are. 🤍<br><br>
+        <em>With warm wishes,<br>Someone who wishes you the best! 🤍</em>
+      </p>
+    </div>
+
+    <!-- VOICE PLAYER 1 -->
+    <div class="voice-player-premium">
+      <div class="voice-header">
+        <div class="voice-icon">🎙️</div>
+        <div class="voice-info">
+          <h4>A Voice Note For You</h4>
+          <p>Tap to listen 🎧</p>
+        </div>
+      </div>
+      <div class="voice-controls">
+        <button type="button" class="play-btn-premium" onclick="playMyVoice()" id="voiceBtnPremium">▶</button>
+        <div class="waveform-premium" id="waveformPremium"></div>
+      </div>
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <audio id="myVoiceAudio">
+        <!-- <source src="tomar_voice.mp3" type="audio/mpeg"> -->
+      </audio>
+    </div>
+
+    <!-- VOICE PLAYER 2 (GOOGLE DRIVE LINK ADDED) -->
+    <div class="voice-player-premium">
+      <div class="voice-header">
+        <div class="voice-icon">🎶</div>
+        <div class="voice-info">
+          <h4>A Special Song</h4>
+          <p>Tap to listen 🎧</p>
+        </div>
+      </div>
+      <div class="voice-controls">
+        <button type="button" class="play-btn-premium" onclick="playMyVoice2()" id="voiceBtnPremium2">▶</button>
+        <div class="waveform-premium" id="waveformPremium2"></div>
+      </div>
+      <div class="progress-container" id="progressContainer2">
+        <div class="progress-bar" id="progressBar2"></div>
+      </div>
+      <audio id="myVoiceAudio2">
+        <!-- GOOGLE DRIVE DIRECT LINK -->
+        <source src="https://drive.google.com/uc?export=download&id=1C3LBCa8PgkYOd1o0fgTEcZ3oneY2DJBN" type="audio/mp4">
+      </audio>
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section class="section cake-section">
+    <div class="cake-layout">
+      <div class="cake-box">
+        <h2>🎂 Birthday Cake</h2>
+        <p>Let's celebrate together! 🤍</p>
+        <div class="cake-illustration" onclick="blowCandles()">
+          🎂
+          <p class="blow-text" id="blowText">Blow the candles!<br>(Click here)</p>
+        </div>
+      </div>
+      <div class="countdown-box">
+        <h2>⏳ Memory Lane</h2>
+        <p>A countdown to more happiness... 🤍</p>
+        <div class="timer">
+          <div class="time-block"><span id="days">364</span><p>Days</p></div>
+          <div class="time-block"><span id="hours">12</span><p>Hours</p></div>
+          <div class="time-block"><span id="mins">45</span><p>Mins</p></div>
+          <div class="time-block"><span id="secs">32</span><p>Secs</p></div>
+        </div>
+        <p class="sub-text">Until your next birthday! 🤍</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section class="section finale-section">
+    <div class="finale-content">
+      <h2>💖 Keep Shining!</h2>
+      <p>You're a beautiful soul,<br>and the world is brighter<br>because of you. 🤍</p>
+      <h1 class="finale-title">Stay Happy Always,<br>Disha! 💖</h1>
+      <div class="happy-check">
+        <p>Did you like this little surprise? 🤔</p>
+        <div class="btn-group">
+          <button class="glow-btn yes-btn" onclick="showProposal()">Yes, I loved it! 🥰</button>
+          <button class="glow-btn no-btn" id="noBtn">No 😢</button>
+        </div>
+      </div>
+            <!-- Hidden Proposal (ENGLISH VERSION) -->
+      <div class="proposal-box" id="proposalBox">
+        <h3>Wait, there's one more thing... 🫣</h3>
+        <p class="proposal-text">
+          Talking to you honestly made me realize how beautiful your smile is. 
+          I never thought my first conversation with someone could feel this nice.
+          <br><br>
+          <strong>Would you like to watch a movie or series together sometime? Just a friendly hangout! 🍿✨</strong>
+        </p>
+        <button class="glow-btn" onclick="sendLove()">Ping me when you're free 💌</button>
+      </div>
+      <button class="glow-btn" onclick="window.scrollTo(0,0)" style="margin-top: 30px;">Thank You 🤍</button>
+    </div>
+  </section>
+
+  <div id="balloon-container"></div>
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+  </audio>
+  <canvas id="confetti-canvas"></canvas>
+  <script src="Disha.js"></script>
+  <script>
+    function enterWebsite() {
+      document.getElementById('intro-screen').classList.add('hide');
+      const bgMusic = document.getElementById('bgMusic');
+      bgMusic.volume = 0.4; 
+      bgMusic.play();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { bgMusic.pause(); } else { bgMusic.play(); }
+      });
+    }
+  </script>
+</body>
+</html>
